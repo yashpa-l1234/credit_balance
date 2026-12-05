@@ -1,8 +1,13 @@
-@media(max-width:760px) {
-    .layout { grid-template-columns:1fr; }
-    .top { align-items:flex-start; }
-    .fields { grid-template-columns:1fr; }
-    .card { padding:20px; }
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
 }
 </style>
 </head>
